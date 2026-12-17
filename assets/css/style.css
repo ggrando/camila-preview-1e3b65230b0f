@@ -331,3 +331,7 @@ em { font-style: normal; font-weight: 700; }
 .hero__photo { max-width: 28rem; justify-self: end; width: 100%; }
 @media (max-width: 52rem) { .hero__photo { justify-self: start; max-width: 22rem; } }
 .hero h1.hero__title { line-height: 1.1; }
+@media (max-width: 52rem) { .hero__photo { max-width: none; } }
+.glance .ico { width: 4.5rem; height: 3.15rem; }
+.hero .hero__title { line-height: 1.04; }
+.closing .h2 { line-height: 1.05; }
