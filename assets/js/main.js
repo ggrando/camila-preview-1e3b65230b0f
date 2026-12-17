@@ -23,4 +23,16 @@
   };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
+
+  const items = document.querySelectorAll('.glance li, .idea, .mode, .step, .topics li, .facts > div, .area');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => {
+      el.classList.add('rv');
+      el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
+      io.observe(el);
+    });
+  }
 })();
