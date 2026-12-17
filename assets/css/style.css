@@ -157,19 +157,18 @@ em { font-style: normal; font-weight: 700; }
 @media (max-width: 52rem) { .area { grid-template-columns: 1fr; } }
 
 .band { background: var(--blush); }
-.band__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.band__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
 .band p { color: var(--graphite); max-width: 34em; }
 .band__roles { font-size: var(--fs-small); margin-bottom: 1.75rem; }
 @media (max-width: 52rem) { .band__grid { grid-template-columns: 1fr; } }
 
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); counter-reset: step; }
-.step { counter-increment: step; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
-.step::before { content: counter(step); display: block; font: 400 clamp(3rem, 2rem + 3.4vw, 5rem)/1 var(--display); color: var(--coral); margin-bottom: .6rem; }
+.step { border-top: 1px solid var(--ink); padding-top: 1.5rem; }
 .step h3 { font-size: var(--fs-h3); margin-bottom: .6rem; }
 .step p { color: var(--graphite); font-size: 1rem; }
 @media (max-width: 52rem) { .steps { grid-template-columns: 1fr; gap: 2.5rem; } }
-.facts { display: flex; flex-wrap: wrap; gap: 1.25rem 3.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.facts div { max-width: 16rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+@media (max-width: 52rem) { .facts { grid-template-columns: 1fr; } }
 .facts dt { font-size: var(--fs-small); color: var(--faint); margin-bottom: .2rem; }
 .facts dd { margin: 0; font: 400 1.7rem/1.1 var(--display); }
 
@@ -182,7 +181,7 @@ em { font-style: normal; font-weight: 700; }
 .creds { margin-top: 2.25rem; border-top: 1px solid var(--ink); }
 .creds li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: .96875rem; }
 .creds li span:first-child { color: var(--faint); }
-@media (max-width: 52rem) { .about { grid-template-columns: 1fr; } .about .portrait { position: static; max-width: 24rem; } .creds li { grid-template-columns: 1fr; gap: .1rem; } }
+@media (max-width: 52rem) { .about { grid-template-columns: 1fr; } .about .portrait { position: static; max-width: 30rem; } .creds li { grid-template-columns: 1fr; gap: .1rem; } }
 
 .todo { background: repeating-linear-gradient(135deg, #fff3b8 0 6px, #fff9dc 6px 12px); outline: 1px dashed #c9a400; outline-offset: 2px; border-radius: 2px; color: #5c4a00 !important; padding: 0 .2em; }
 
@@ -204,8 +203,8 @@ em { font-style: normal; font-weight: 700; }
 .faq .answer p:last-child { margin-bottom: 0; }
 
 .closing { border-top: 1px solid var(--line); }
-.closing__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
-.closing .h2 { max-width: 15em; }
+.closing__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
+.closing .h2 { max-width: 12em; line-height: 1.15; text-wrap: balance; }
 .closing__box p { color: var(--graphite); }
 @media (max-width: 52rem) { .closing__grid { grid-template-columns: 1fr; } }
 
@@ -229,22 +228,21 @@ em { font-style: normal; font-weight: 700; }
 .callout p { margin: 0; font: 400 clamp(1.5rem, 1.3rem + .8vw, 2rem)/1.2 var(--display); color: var(--ink); }
 .callout p + p { margin-top: .8em; font: 400 1rem/1.7 var(--ui); color: var(--graphite); }
 .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; margin-top: 1.5rem; }
-.related a { border-top: 1px solid var(--ink); padding-top: 1rem; text-decoration: none; display: grid; gap: .25rem; }
-.related small { font-size: var(--fs-small); color: var(--faint); }
-.related span { font: 400 clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem)/1.05 var(--display); transition: color .2s; }
+.related a { border-top: 1px solid var(--ink); padding-top: 1.25rem; text-decoration: none; display: block; }
+.related span { display: block; font: 400 clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem)/1.05 var(--display); transition: color .2s; }
 .related a:hover span { color: var(--blue); }
 
 /* ---------- Rodapé (versão negativa da marca) ---------- */
-.footer { background: var(--ink); color: rgba(249,245,237,.78); padding-block: 4rem 2.25rem; font-size: .9375rem; }
+.footer { background: var(--cream); color: var(--graphite); border-top: 1px solid var(--line); padding-block: 4rem 2.25rem; font-size: .9375rem; }
 .footer__grid { display: grid; grid-template-columns: 1.4fr repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
-.footer__logo { width: min(18rem, 100%); height: auto; margin-bottom: 1.25rem; }
-.footer__h { font: 400 1.5rem/1 var(--display); color: var(--cream); margin-bottom: 1rem; }
+.footer__logo { width: min(19rem, 100%); height: auto; margin: 0 0 1.25rem -.4rem; }
+.footer__h { font: 400 1.5rem/1 var(--display); color: var(--ink); margin-bottom: 1rem; }
 .footer li { margin-bottom: .5rem; }
 .footer a { text-decoration: none; }
-.footer a:hover { color: var(--coral); text-decoration: underline; }
-.footer__legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(249,245,237,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: var(--fs-small); color: rgba(249,245,237,.74); }
+.footer a:hover { color: var(--blue); text-decoration: underline; }
+.footer__legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: var(--fs-small); color: var(--faint); }
 .footer__crisis { max-width: 36rem; }
-.footer .todo { color: #5c4a00 !important; }
+.footer .todo, .creds .todo { color: #5c4a00 !important; display: inline-block; white-space: nowrap; }
 @media (max-width: 52rem) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__grid > :first-child { grid-column: 1 / -1; } }
 
 .fab { display: none; }
@@ -261,9 +259,30 @@ em { font-style: normal; font-weight: 700; }
 
 /* Como a psicanálise pode te ajudar */
 .ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 3rem); margin-top: clamp(2.25rem, 4vw, 3.5rem); }
-.idea { border-top: 1px solid var(--ink); padding-top: 1.5rem; }
-.idea__ico { width: 5rem; height: 5rem; color: var(--navy); margin-bottom: 1.25rem; overflow: visible; }
+.idea { border-top: 1px solid var(--ink); padding-top: 1.75rem; }
+.idea h3 { min-height: 2.2em; }
+.idea__ico { display: block; width: 6.5rem; height: auto; aspect-ratio: 80 / 56; color: var(--navy); margin: 0 0 1.5rem; overflow: visible; }
 .idea h3 { font-size: var(--fs-h3); margin-bottom: .6rem; }
 .idea p { color: var(--graphite); font-size: 1rem; margin: 0; max-width: 20em; }
 @media (max-width: 62rem) { .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 34rem) { .ideas { grid-template-columns: 1fr; } }
+
+/* Modalidades de atendimento */
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+.mode { border-top: 1px solid var(--ink); padding-top: 1.75rem; }
+.mode h3 { font-size: var(--fs-h3); margin-bottom: .75rem; }
+.mode p { color: var(--graphite); font-size: 1rem; margin: 0; max-width: 28em; }
+.modes__note { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.modes__note .link { margin-left: 1.25rem; }
+@media (max-width: 70rem) { .modes { grid-template-columns: 1fr; max-width: 40rem; } }
+@media (max-width: 52rem) { .modes__note .link { display: inline-block; margin: .75rem 0 0; } }
+
+@media (max-width: 34rem) { .idea h3 { min-height: 0; } }
+@media (max-width: 62rem) { .article .aside { display: none; } }
+
+.footer nav:nth-of-type(1) ul { columns: 2; column-gap: 1.5rem; }
+.footer nav:nth-of-type(1) li { break-inside: avoid; }
+@media (max-width: 34rem) { .footer nav:nth-of-type(1) ul { columns: 1; } }
+
+.recognize li, .step p, .idea p, .mode p { text-wrap: pretty; }
+.idea h3, .mode h3, .area__t, .related span { text-wrap: balance; }
