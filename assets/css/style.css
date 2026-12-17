@@ -319,3 +319,15 @@ em { font-style: normal; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .rv.in .ico circle[fill] { animation: none; } }
 @media (max-width: 40rem) { .glance__list > li:last-child { grid-column: 1 / -1; } }
 .hero__title { line-height: 1.12; }
+
+/* acordeões com ícone (modalidades e como começar) */
+.acc { margin-top: clamp(2rem, 4vw, 3rem); max-width: 60rem; }
+.acc summary { justify-content: flex-start; gap: 1.5rem; padding: 1rem 0; }
+.acc summary .ico { width: 4.25rem; margin: 0; flex: none; }
+.acc summary span { margin-right: auto; }
+.acc summary::after { margin-left: 1rem; }
+.acc .answer { padding: 0 2.5rem 1.75rem calc(4.25rem + 1.5rem); max-width: 44em; }
+@media (max-width: 40rem) { .acc summary { gap: 1rem; } .acc summary .ico { width: 3.25rem; } .acc .answer { padding-left: 0; padding-right: 0; } }
+.hero__photo { max-width: 28rem; justify-self: end; width: 100%; }
+@media (max-width: 52rem) { .hero__photo { justify-self: start; max-width: 22rem; } }
+.hero h1.hero__title { line-height: 1.1; }
