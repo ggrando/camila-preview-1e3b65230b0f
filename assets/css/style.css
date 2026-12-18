@@ -327,7 +327,6 @@ em { font-style: normal; font-weight: 700; }
 .hero__photo { max-width: 28rem; justify-self: end; width: 100%; }
 @media (max-width: 52rem) { .hero__photo { justify-self: start; max-width: 22rem; } }
 .hero h1.hero__title { line-height: 1.1; }
-@media (max-width: 52rem) { .hero__photo { max-width: none; } }
 .glance .ico { width: 4.5rem; height: 3.15rem; }
 .hero .hero__title { line-height: 1.04; }
 .closing .h2 { line-height: 1.05; }
@@ -360,3 +359,9 @@ svg circle[fill="#f36a5a"] { transform-box: fill-box; transform-origin: center; 
 @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } svg circle[fill], .ico path, .ico ellipse, .ico rect, .ico--relogio .hand { animation: none !important; stroke-dashoffset: 0 !important; } }
 .static .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
 .static svg, .static svg * { animation: none !important; }
+.portrait--art img { width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 1px 0 var(--line); }
+/* celular: fotos compactas, não podem ocupar a tela inteira */
+@media (max-width: 52rem) {
+  .hero__photo { max-width: 15rem; justify-self: start; margin-top: .5rem; }
+  .about .portrait.portrait--art { max-width: 17rem; }
+}
