@@ -381,3 +381,14 @@ svg circle[fill="#f36a5a"] { transform-box: fill-box; transform-origin: center; 
 @media (max-width: 52rem) { .social__grid { grid-template-columns: 1fr; } }
 .js .social__card.rv.in:hover, .js .social__card.rv.in:focus-visible { transform: translateY(-4px); transition-delay: 0s; }
 .social__go svg { display: inline-block; width: 1em; height: 1em; margin-left: .35em; vertical-align: -.12em; }
+
+/* folhagens da identidade como fundo, bem clarinhas e só decorativas */
+.has-leaf { position: relative; overflow: clip; isolation: isolate; }
+.has-leaf::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: min(44%, 40rem); background: var(--leaf) center / cover no-repeat; opacity: .22; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); z-index: -1; pointer-events: none; }
+.leaf--left::before { right: auto; left: 0; -webkit-mask-image: linear-gradient(to right, #000 35%, transparent); mask-image: linear-gradient(to right, #000 35%, transparent); }
+.leaf-a { --leaf: url(../img/leaf-a.jpg); }
+.leaf-b { --leaf: url(../img/leaf-b.jpg); }
+.leaf-c { --leaf: url(../img/leaf-c.jpg); }
+.leaf-c::before { opacity: .5; }
+@media (max-width: 52rem) { .has-leaf::before { width: 75%; opacity: .14; } .leaf-c::before { opacity: .35; } }
+.leaf-b::before { opacity: .15; width: min(38%, 34rem); }
