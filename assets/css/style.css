@@ -313,10 +313,6 @@ em { font-style: normal; font-weight: 700; }
 /* entrada ao rolar: só com JS, uma vez, escalonada */
 .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js .rv.in { opacity: 1; transform: none; }
-.ico .dot, .ico circle[fill] { transform-box: fill-box; transform-origin: center; }
-.rv.in .ico circle[fill="#f36a5a"] { animation: dot-pop .8s var(--ease) calc(var(--i, 0) * 90ms + .35s) both; }
-@keyframes dot-pop { 0% { transform: scale(0); } 60% { transform: scale(1.5); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .rv.in .ico circle[fill] { animation: none; } }
 @media (max-width: 40rem) { .glance__list > li:last-child { grid-column: 1 / -1; } }
 .hero__title { line-height: 1.12; }
 
@@ -335,3 +331,32 @@ em { font-style: normal; font-weight: 700; }
 .glance .ico { width: 4.5rem; height: 3.15rem; }
 .hero .hero__title { line-height: 1.04; }
 .closing .h2 { line-height: 1.05; }
+
+/* vida nos ícones: traço desenhado ao entrar + movimento do ponto coral de tempos em tempos */
+.js .rv.in .ico path, .js .rv.in .ico ellipse, .js .rv.in .ico rect { animation: draw 1.3s var(--ease) calc(var(--i, 0) * 90ms + .1s) backwards; }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+svg circle[fill="#f36a5a"] { transform-box: fill-box; transform-origin: center; animation: dot-breathe 7s ease-in-out calc(var(--i, 0) * .9s + 2s) infinite; }
+@keyframes dot-breathe { 0%, 78%, 100% { transform: scale(1); } 86% { transform: scale(1.9); } 93% { transform: scale(1); } }
+.js .rv.in svg circle[fill="#f36a5a"] { scale: 1; animation: dot-pop .8s var(--ease) calc(var(--i, 0) * 90ms + .5s) both, dot-breathe 7s ease-in-out calc(var(--i, 0) * .9s + 3s) infinite; }
+@keyframes dot-pop { 0% { scale: 0; } 60% { scale: 1.5; } 100% { scale: 1; } }
+/* específicos */
+.ico--burnout circle[fill], .ico--burnout circle[fill="#f36a5a"] { animation-name: sunrise-dot !important; animation-duration: 8s !important; }
+@keyframes sunrise-dot { 0%, 70%, 100% { transform: translateY(0); } 82% { transform: translateY(-13px); } 92% { transform: translateY(-13px); } }
+.ico--mudancas circle[fill="#f36a5a"], .ico--carreira circle[fill="#f36a5a"] { animation-name: walk-stairs !important; animation-duration: 10s !important; }
+.ico--carreira circle[fill="#f36a5a"] { animation-name: walk-fork !important; }
+@keyframes walk-stairs { 0%, 4% { transform: translate(-72px, 36px); } 12% { transform: translate(-54px, 36px); } 17% { transform: translate(-54px, 24px); } 25% { transform: translate(-36px, 24px); } 30% { transform: translate(-36px, 12px); } 38% { transform: translate(-18px, 12px); } 43% { transform: translate(-18px, 0); } 51%, 100% { transform: translate(0, 0); } }
+@keyframes walk-fork { 0%, 6% { transform: translate(-22px, 44px); } 20% { transform: translate(-22px, 24px); } 40%, 100% { transform: translate(0, 0); } }
+.ico--idioma circle[fill="#f36a5a"] { transform-box: view-box; transform-origin: 40px 28px; animation-name: orbit !important; animation-duration: 12s !important; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.ico--relogio .hand { transform-box: view-box; transform-origin: 40px 28px; animation: tick 12s steps(12) infinite; }
+@keyframes tick { to { transform: rotate(360deg); } }
+.ico--ansiedade circle[fill="#f36a5a"] { animation-name: tremor !important; animation-duration: 6s !important; }
+@keyframes tremor { 0%, 80%, 100% { transform: translate(0); } 83% { transform: translate(-2px, 2px); } 86% { transform: translate(2px, -2px); } 89% { transform: translate(-2px, -1px); } 92% { transform: translate(1px, 2px); } 95% { transform: translate(0); } }
+.ico--luto circle[fill="#f36a5a"] { animation-name: twinkle !important; animation-duration: 5s !important; }
+@keyframes twinkle { 0%, 60%, 100% { opacity: 1; transform: scale(1); } 75% { opacity: .15; transform: scale(.6); } 88% { opacity: 1; transform: scale(1.5); } }
+.ico--teen circle[fill="#f36a5a"] { animation-name: bob !important; animation-duration: 6s !important; }
+@keyframes bob { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-5px); } 90% { transform: translateY(0); } }
+.js .rv.in .ico--relogio .hand { animation: draw 1.3s var(--ease) backwards, tick 12s steps(12) 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } svg circle[fill], .ico path, .ico ellipse, .ico rect, .ico--relogio .hand { animation: none !important; stroke-dashoffset: 0 !important; } }
+.static .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+.static svg, .static svg * { animation: none !important; }
