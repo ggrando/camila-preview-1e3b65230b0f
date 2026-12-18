@@ -392,3 +392,60 @@ svg circle[fill="#f36a5a"] { transform-box: fill-box; transform-origin: center; 
 .leaf-c::before { opacity: .5; }
 @media (max-width: 52rem) { .has-leaf::before { width: 75%; opacity: .14; } .leaf-c::before { opacity: .35; } }
 .leaf-b::before { opacity: .15; width: min(38%, 34rem); }
+
+/* ===== celular: ritmo mais compacto, ícones ao lado do texto, botão flutuante discreto ===== */
+@media (max-width: 40rem) {
+  :root { --space: 2.75rem; }
+  .h2 { font-size: clamp(2rem, 8.5vw, 2.5rem); }
+  .lede { font-size: 1.05rem; line-height: 1.6; }
+
+  /* áreas: ícone à esquerda, título e descrição à direita */
+  .area { grid-template-columns: 4rem minmax(0, 1fr); gap: .15rem 1rem; align-items: center; padding: 1.1rem 0; }
+  .area__ico { width: 4rem; margin: 0; grid-row: span 2; align-self: center; }
+  .area__t { font-size: 1.75rem; }
+  .area__d { grid-column: 2; font-size: .95rem; line-height: 1.5; }
+
+  /* psicanálise: lista vertical compacta */
+  .ideas { grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; }
+  .idea { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1rem; align-items: center; padding: 1.1rem 0; }
+  .idea__ico { width: 4rem; margin: 0; grid-row: span 2; }
+  .idea h3 { min-height: 0; margin: 0 0 .2rem; font-size: 1.6rem; }
+  .idea p { font-size: .95rem; line-height: 1.5; }
+
+  /* outras questões: 2 colunas compactas */
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; padding-top: 1.5rem; }
+  .topics .ico { width: 3.75rem; margin-bottom: .75rem; }
+  .topics h3 { font-size: 1.35rem; line-height: 1.1; }
+
+  /* faixa em poucas palavras */
+  .glance { padding: 1.75rem 0; }
+  .glance .ico { width: 3.5rem; height: auto; margin-bottom: .6rem; }
+  .glance__t { font-size: 1.4rem; }
+  .glance p { font-size: .88rem; }
+
+  /* informações do atendimento */
+  .facts { gap: 0; margin-top: 1.5rem; }
+  .facts > div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1rem; padding: 1.1rem 0; }
+  .facts .ico { width: 3.5rem; grid-row: span 2; margin: 0; }
+  .facts dt { font-size: 1.5rem; margin-bottom: .2rem; }
+  .facts dd { font-size: .95rem; }
+
+  /* faixa de saúde */
+  .ico--lg { width: 5.5rem; margin-bottom: 1rem; }
+
+  /* redes */
+  .social__card { padding: 1.25rem; }
+  .social__card .ico { width: 4rem; margin-bottom: .75rem; }
+  .social__num { font-size: 3.4rem; }
+  .social__num--sm { font-size: 2.2rem; }
+  .social__handle { padding-top: 1.1rem; }
+
+  /* botão flutuante: pílula pequena no canto, sem cobrir o conteúdo */
+  .fab { left: auto; right: var(--gutter); width: auto; padding: .7rem 1.15rem; font-size: .9rem; min-height: 0; box-shadow: 0 8px 22px -8px rgba(23,30,74,.5); }
+  .footer { padding-bottom: 5rem; }
+}
+@media (max-width: 52rem) {
+  .hero__photo { max-width: none; justify-self: stretch; }
+  .hero__photo .portrait__frame { aspect-ratio: 16 / 11; border-radius: 1rem; }
+  .hero__photo .portrait__frame img { object-position: 50% 24%; }
+}
