@@ -25,7 +25,7 @@
   addEventListener('scroll', onScroll, { passive: true });
 
   if (/[?&]static=1/.test(location.search)) document.documentElement.classList.add('static'); // capturas de tela sem animação
-  const items = document.querySelectorAll('.glance li, .idea, .mode, .step, .topics li, .facts > div, .area');
+  const items = document.querySelectorAll('.glance li, .social__card, .idea, .mode, .step, .topics li, .facts > div, .area');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
